@@ -1,0 +1,124 @@
+@charset "UTF-8";
+
+body { 
+    margin: 0;
+    font-family: sans-serif;
+    background-color: #fbf7e9;
+    color: #333;
+}
+
+
+/*　ヘッダー　*/
+.header {
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between; /*　左右に分ける　*/
+    align-items: center;
+}
+
+.header h1{
+    font-size: 16px;
+}
+
+.nav {
+    display: flex;
+    gap: 24px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.nav li {
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.nav li:hover{
+    opacity: 0.6;
+}
+
+/*　メイン　*/
+.main {
+    text-align: center;
+    margin: 40px 0;
+}
+
+.main img{
+    width: 90%;
+    max-width: 300px;
+}
+
+/* カルーセル機能 */
+.carousel{
+    width: 100%;
+    max-width: 900px;
+    margin: auto;
+    overflow: hidden;
+}
+
+.carousel-track{
+    display: flex;
+    transition: transform 1s ease;
+}
+
+.carousel-item{
+   flex: 0 0 calc(100% / 3); /* ★PCでは3枚見せる */
+    margin: 0 15px;
+    transition: transform 0.3s;
+}
+
+.carousel-item.active {
+    transform: scale(1.0);
+}
+
+.carousel img{
+    width: 100%;
+    border-radius: 10px;
+}
+
+
+
+/* タブレット（2枚表示） */
+@media (max-width: 900px) {
+    .carousel-item {
+        flex: 0 0 calc(100% / 2);
+    }
+}
+
+/* スマホ（1枚表示） */
+@media (max-width: 600px) {
+    .carousel-item {
+        flex: 0 0 100%;
+    }
+}
+
+
+/* ボタン */
+.prev, .next{
+    position: absolute;
+    bottom: -50px;
+    background: #fff;
+    border: 1px solid #ccc;
+    padding: 6px 14px;
+    cursor: pointer;
+    font-size: 16px;
+    border-radius: 6px;
+}
+
+.prev {
+    left: 50%;
+    transform: translateX(-60px);
+}
+
+.next {
+    left: 50%;
+    transform: translateX(10px);
+}
+
+
+.fotter{
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+}
+
